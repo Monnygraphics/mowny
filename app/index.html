@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mowny — Presentation Generator</title>
+<meta name="description" content="Turn any text, document, or voice note into a branded presentation. Export PPTX & PDF. Free." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-dot"></span>
+    <div class="brand-text">
+      <span class="brand-parent">MONNYCREAX</span>
+      <span class="brand-line">
+        <span class="brand-sub">Presentation Generator</span>
+      </span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <label class="theme-pick">
+      <span>Theme</span>
+      <select id="themeSelect"></select>
+    </label>
+    <button id="btnShare" class="btn ghost" title="Copy a shareable link">Share link</button>
+    <button id="btnPdf" class="btn ghost">PDF</button>
+    <button id="btnPptx" class="btn primary">PPTX</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- LEFT: input + controls -->
+  <section class="panel input-panel">
+    <h2 class="panel-title">1 · Add your content</h2>
+
+    <div class="meta-grid">
+      <input id="deckTitle" class="field" placeholder="Presentation title" />
+      <input id="deckSubtitle" class="field" placeholder="Subtitle / occasion" />
+      <input id="deckAuthor" class="field" placeholder="Presenter name" />
+      <input id="deckFooter" class="field" placeholder="Footer (e.g. MonnyCreaX · 2026)" />
+    </div>
+
+    <textarea id="contentInput" class="content-area" placeholder="Paste or dictate your content here.
+
+Tips for great slides:
+# Heading  → starts a new slide
+- bullet point
+Plain paragraphs are split into readable slides automatically.
+
+Example:
+# Why brand strategy matters
+Brand is the gap between what you say and what people feel.
+- Clarity beats cleverness
+- Consistency compounds trust
+- Positioning decides pricing"></textarea>
+
+    <div class="input-tools">
+      <button id="btnVoice" class="btn ghost mic">🎤 Dictate</button>
+      <label class="btn ghost file">
+        📄 Upload <input id="fileInput" type="file" accept=".txt,.md,.pdf,.docx" hidden />
+      </label>
+      <label class="btn ghost file">
+        🖼 Logo <input id="logoInput" type="file" accept="image/*" hidden />
+      </label>
+      <button id="btnGenerate" class="btn primary grow">Generate slides →</button>
+    </div>
+    <p id="status" class="status"></p>
+  </section>
+
+  <!-- RIGHT: preview + slide list -->
+  <section class="panel preview-panel">
+    <div class="preview-head">
+      <h2 class="panel-title">2 · Preview &amp; edit</h2>
+      <div class="nav">
+        <button id="prevSlide" class="btn tiny">‹</button>
+        <span id="slideCount" class="count">0 / 0</span>
+        <button id="nextSlide" class="btn tiny">›</button>
+      </div>
+    </div>
+
+    <div id="stage" class="stage">
+      <div class="empty-hint">Your slides will appear here.<br/>Add content and hit <b>Generate slides</b>.</div>
+    </div>
+
+    <div class="edit-row">
+      <input id="editTitle" class="field" placeholder="Slide title" />
+      <select id="iconSelect" class="field icon-sel" title="Slide icon"></select>
+      <button id="addBullet" class="btn tiny">+ bullet</button>
+      <button id="delSlide" class="btn tiny danger">Delete</button>
+    </div>
+    <textarea id="editBullets" class="edit-bullets" placeholder="One bullet per line…"></textarea>
+
+    <div id="thumbs" class="thumbs"></div>
+  </section>
+</main>
+
+<!-- offscreen full-size render target for PDF export -->
+<div id="exportRoot" aria-hidden="true"></div>
+
+<!-- libs (CDN, no build step) -->
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}</script>
+<script src="themes.js?v=6"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
